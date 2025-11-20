@@ -33,8 +33,7 @@ public class Hotel_Mangment {
         do {
             System.out.println("\n===== Hotel System =====");
             System.out.println("1. Manager Section");
-            System.out.println("2. Customer Section");
-            System.out.println("3. Customer Section For Sign in ");
+            System.out.println("2. Customer Section For Sign In");
             System.out.println("0. Exit");
             System.out.print("Choose section: ");
             mainChoice = input.nextInt();
@@ -54,7 +53,9 @@ public class Hotel_Mangment {
                             System.out.println("\n----- Manager Section -----");
                             System.out.println("1. Show all rooms status and Suites");
                             System.out.println("2. Show total earnings");
-                            System.out.println("3. Show Hotel System Notification");
+                            System.out.println("3. Search booking by customer name");
+                            System.out.println("4. show information custmer by room number");
+                            System.out.println("5. Show Hotel System Notification");
                             System.out.println("0. Back to Main Menu");
                             System.out.print("Choose option: ");
                             managerChoice = input.nextInt();
@@ -67,6 +68,16 @@ public class Hotel_Mangment {
                                     System.out.println("Total earnings: " + myHotel.getTotalEarnings() + " $");
                                     break;
                                 case 3:
+                                    System.out.print("Enter customer name to search: ");
+                                    String searchName = input.nextLine();
+                                    myHotel.printCustmerBookningRoom(searchName);
+                                    break;
+                                case 4:
+                                    System.out.print("Enter room number: ");
+                                    int roomNum = input.nextInt();
+                                    myHotel.showRoomState(roomNum);
+                                    break;
+                                case 5:
                                     System.out.println("System Notification : ");
                                     myHotel.check_hotel_capacity();
                                     myHotel.low_availability_Alert();
@@ -84,67 +95,30 @@ public class Hotel_Mangment {
                     }
                     break;
                 case 2:
-                    System.out.println("Enter user name : ");
-                    String custmer_name = input.nextLine();//Custmer
-                    System.out.println("Enter password_custmer : ");
-                    int password_custmer = input.nextInt();//442345
-                    if ("Custmer".equals(custmer_name) && password_custmer == 442345) {
-                        System.out.println("Welcom You : ");
-                        // Customer Section
-                        int customerChoice;
-                        do {
-                            System.out.println("\n----- Customer Section -----");
-                            System.out.println("1. Show available rooms and Suites");
-                            System.out.println("2. Search booking by customer name");
-                            System.out.println("3. show information custmer by room number");
-                            System.out.println("0. Back to Main Menu");
-                            System.out.print("Choose option: ");
-                            customerChoice = input.nextInt();
-                            input.nextLine();
-                            switch (customerChoice) {
-                                case 1:
-                                    myHotel.showRoomsStatus();
-                                    break;
-                                case 2:
-                                    System.out.print("Enter customer name to search: ");
-                                    String searchName = input.nextLine();
-                                    myHotel.printCustmerBookningRoom(searchName);
-                                    break;
-                                case 3:
-                                    System.out.print("Enter room number: ");
-                                    int roomNum = input.nextInt();
-                                    myHotel.showRoomState(roomNum);
-                                    break;
-                                case 0:
-                                    System.out.println("Returning to Main Menu...");
-                                    break;
-                                default:
-                                    System.out.println("Invalid choice");
-                            }
-                        } while (customerChoice != 0);
-                        break;
-                    } else {
-                        System.out.println("Invalied user name or password ..!");
-                    }
-                    break;
-                case 3:
-                    int customerChoice2;
+                    System.out.println("\n!...Welcom You...!");
+                    // Customer Section
+                    int customerChoice;
                     do {
                         System.out.println("\n----- Customer Section  For Sign In -----");
-                        System.out.println("1. Book a standard room");
-                        System.out.println("2. Book a suite");
-                        System.out.println("0. Back To Main Menu ");
-                        customerChoice2 = input.nextInt();
+                        System.out.println("1. Show available rooms and Suites");
+                        System.out.println("2. Book a standard room");
+                        System.out.println("3. Book a suite");
+                        System.out.println("0. Back to Main Menu");
+                        System.out.print("Choose option: ");
+                        customerChoice = input.nextInt();
                         input.nextLine();
-                        switch (customerChoice2) {
+                        switch (customerChoice) {
                             case 1:
+                                myHotel.showRoomsStatus();
+                                break;
+                            case 2:
                                 System.out.print("Enter customer name: ");
                                 String name1 = input.nextLine();
                                 System.out.print("Enter phone number: ");
                                 String phone1 = input.nextLine();
                                 myHotel.bookStandardRoom(name1, phone1);
                                 break;
-                            case 2:
+                            case 3:
                                 System.out.print("Enter customer name: ");
                                 String name2 = input.nextLine();
                                 System.out.print("Enter phone number: ");
@@ -157,7 +131,7 @@ public class Hotel_Mangment {
                             default:
                                 System.out.println("Invalid choice");
                         }
-                    } while (customerChoice2 != 0);
+                    } while (customerChoice != 0);
                     break;
                 case 0:
                     System.out.println("===============================================================");
